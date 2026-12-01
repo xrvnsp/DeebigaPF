@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, Printer, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "#overview" },
@@ -36,14 +36,14 @@ export function Navbar() {
           </nav>
 
           <div className="nav-actions">
-            <button
-              type="button"
+            <a
+              href="/S-Deebiga-Resume.pdf"
+              download="S-Deebiga-Resume.pdf"
               className="btn-secondary btn-compact"
-              onClick={() => window.print()}
             >
-              <Printer size={15} />
-              <span>Print CV</span>
-            </button>
+              <Download size={15} />
+              <span>Resume</span>
+            </a>
 
             <button
               type="button"
