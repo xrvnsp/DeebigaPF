@@ -1,5 +1,6 @@
 import { GraduationCap } from "lucide-react";
 import { RESUME_DATA } from "../data/resume";
+import { SpotlightCard } from "./reactbits/SpotlightCard";
 
 export function EducationSection() {
   return (
@@ -14,7 +15,7 @@ export function EducationSection() {
 
         <div className="education-grid">
           {RESUME_DATA.education.map((edu) => (
-            <article key={edu.degree} className="clinical-card education-card">
+            <SpotlightCard key={edu.degree} className="clinical-card education-card">
               <div>
                 <div
                   style={{
@@ -71,7 +72,7 @@ export function EducationSection() {
                 <span className="edu-score-label">{edu.scoreLabel}</span>
                 <span className="edu-score-val">{edu.scoreValue}</span>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

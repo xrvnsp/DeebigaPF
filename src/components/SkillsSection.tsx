@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { FlaskConical, Search, ShieldCheck, Stethoscope } from "lucide-react";
 import { RESUME_DATA, type SkillDomain } from "../data/resume";
+import { DecryptedText } from "./reactbits/DecryptedText";
+import { SpotlightCard } from "./reactbits/SpotlightCard";
 
 type FilterValue = "all" | SkillDomain["id"];
 
@@ -110,7 +112,7 @@ export function SkillsSection() {
             {filteredDomains.map((domain) => {
               const Icon = DOMAIN_ICONS[domain.id];
               return (
-                <article key={domain.id} className="clinical-card skill-domain-card">
+                <SpotlightCard key={domain.id} className="clinical-card skill-domain-card">
                   <div className="skill-domain-header">
                     <div
                       style={{
@@ -143,7 +145,9 @@ export function SkillsSection() {
                         </p>
                       </div>
                     </div>
-                    <span className="skill-code">{domain.code}</span>
+                    <span className="skill-code">
+                      <DecryptedText text={domain.code} />
+                    </span>
                   </div>
 
                   <div className="skill-pill-list">
@@ -154,7 +158,7 @@ export function SkillsSection() {
                       </span>
                     ))}
                   </div>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>

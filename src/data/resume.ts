@@ -1,3 +1,15 @@
+export interface SnapshotMetric {
+  label: string;
+  value: string;
+  detail: string;
+  countUp?: {
+    from: number;
+    to: number;
+    decimals?: number;
+    suffix?: string;
+  };
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;
@@ -41,23 +53,26 @@ export const RESUME_DATA = {
       label: "Postgraduate Standing",
       value: "8.43 CGPA",
       detail: "M.Sc. Microbiology · 2024 – 2026",
+      countUp: { from: 0, to: 8.43, decimals: 2, suffix: " CGPA" },
     },
     {
       label: "Clinical Rotation",
       value: "30 Days",
       detail: "Vinayaka Mission's Medical College & Hospital",
+      countUp: { from: 0, to: 30, decimals: 0, suffix: " Days" },
     },
     {
       label: "Published Chapter",
       value: "2024",
       detail: "ISBN: 978-81-972451-4-5",
+      countUp: { from: 1995, to: 2024, decimals: 0 },
     },
     {
       label: "Quality Standards",
       value: "GLP & GMP",
       detail: "Aseptic & Sterilization Validation",
     },
-  ],
+  ] satisfies SnapshotMetric[],
   internship: {
     role: "Microbiology Intern",
     institution: "Vinayaka Mission's Medical College & Hospital, Karaikal",

@@ -7,6 +7,7 @@ import { SkillsSection } from "./components/SkillsSection";
 import { EducationSection } from "./components/EducationSection";
 import { PublicationAndStrengths } from "./components/PublicationAndStrengths";
 import { ContactFooter } from "./components/ContactFooter";
+import { ClickSpark } from "./components/reactbits/ClickSpark";
 
 export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -27,24 +28,26 @@ export function App() {
   }, [toastMessage]);
 
   return (
-    <div>
-      <Navbar />
-      <main>
-        <HeroSection onCopy={handleCopy} />
-        <InternshipSection />
-        <SkillsSection />
-        <EducationSection />
-        <PublicationAndStrengths onCopy={handleCopy} />
-      </main>
-      <ContactFooter onCopy={handleCopy} />
+    <ClickSpark sparkColor="#0f766e" sparkCount={8} sparkRadius={22}>
+      <div>
+        <Navbar />
+        <main>
+          <HeroSection onCopy={handleCopy} />
+          <InternshipSection />
+          <SkillsSection />
+          <EducationSection />
+          <PublicationAndStrengths onCopy={handleCopy} />
+        </main>
+        <ContactFooter onCopy={handleCopy} />
 
-      {toastMessage && (
-        <div className="toast-banner no-print" role="status" aria-live="polite">
-          <Check size={16} color="#2dd4bf" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
-    </div>
+        {toastMessage && (
+          <div className="toast-banner no-print" role="status" aria-live="polite">
+            <Check size={16} color="#2dd4bf" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
+      </div>
+    </ClickSpark>
   );
 }
 

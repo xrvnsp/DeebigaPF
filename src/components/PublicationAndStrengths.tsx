@@ -1,5 +1,7 @@
 import { Award, BookOpen, Copy, ShieldCheck, Sparkles, TestTube2 } from "lucide-react";
 import { RESUME_DATA } from "../data/resume";
+import { DecryptedText } from "./reactbits/DecryptedText";
+import { SpotlightCard } from "./reactbits/SpotlightCard";
 
 interface PublicationAndStrengthsProps {
   onCopy: (text: string, label: string) => void;
@@ -25,7 +27,7 @@ export function PublicationAndStrengths({ onCopy }: PublicationAndStrengthsProps
             <span className="section-kicker">Academic Contribution</span>
             <h2 className="section-heading">Publication</h2>
 
-            <article className="clinical-card pub-card">
+            <SpotlightCard className="clinical-card pub-card">
               <div>
                 <div
                   style={{
@@ -41,7 +43,9 @@ export function PublicationAndStrengths({ onCopy }: PublicationAndStrengthsProps
                     <BookOpen size={14} />
                     <span>Book Chapter · {publication.year}</span>
                   </span>
-                  <span className="skill-code">ISBN: {publication.isbn}</span>
+                  <span className="skill-code">
+                    <DecryptedText text={`ISBN: ${publication.isbn}`} />
+                  </span>
                 </div>
 
                 <h3
@@ -89,7 +93,7 @@ export function PublicationAndStrengths({ onCopy }: PublicationAndStrengthsProps
                   <span>Copy Citation</span>
                 </button>
               </div>
-            </article>
+            </SpotlightCard>
           </div>
 
           <div>
@@ -100,7 +104,7 @@ export function PublicationAndStrengths({ onCopy }: PublicationAndStrengthsProps
               {strengths.map((strength, idx) => {
                 const Icon = STRENGTH_ICONS[idx % STRENGTH_ICONS.length] ?? Award;
                 return (
-                  <article key={strength.title} className="clinical-card strength-card">
+                  <SpotlightCard key={strength.title} className="clinical-card strength-card">
                     <span className="strength-icon-box">
                       <Icon size={18} />
                     </span>
@@ -125,7 +129,7 @@ export function PublicationAndStrengths({ onCopy }: PublicationAndStrengthsProps
                         {strength.description}
                       </p>
                     </div>
-                  </article>
+                  </SpotlightCard>
                 );
               })}
             </div>
